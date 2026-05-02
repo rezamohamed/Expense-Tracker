@@ -1,8 +1,10 @@
 import { useState } from 'react';
 
-function TransactionList({ transactions }) {
+function TransactionList({ transactions, onDeleteTransaction }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [transactionToDelete, setTransactionToDelete] = useState(null);
 
   const categories = ["food", "housing", "utilities", "transport", "entertainment", "salary", "other"];
 
@@ -38,6 +40,7 @@ function TransactionList({ transactions }) {
             <th>Description</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -49,10 +52,30 @@ function TransactionList({ transactions }) {
               <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
                 {t.type === "income" ? "+" : "-"}${t.amount}
               </td>
+              <td>
+                <button
+                  className="delete-btn"
+                  onClick={() => { setTransactionToDelete(t.id); setShowConfirm(true); }}
+                >
+                  Delete
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
+
+      {showConfirm && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <p>Delete this transaction?</p>
+            <button onClick={() => { onDeleteTransaction(transactionToDelete); setShowConfirm(false); }}>
+              Yes, Delete
+            </button>
+            <button onClick={() => setShowConfirm(false)}>Cancel</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

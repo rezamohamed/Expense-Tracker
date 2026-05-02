@@ -146,3 +146,45 @@ th {
   font-size: 12px;
   color: #333;
 }
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.modal p {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.modal button {
+  padding: 8px 16px;
+  margin: 0 4px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal button:first-of-type {
+  background: #d32f2f;
+  color: white;
+}
+
+.modal button:last-of-type {
+  background: #eee;
+  color: #333;
+}
