@@ -18,12 +18,17 @@ npm run preview  # Preview production build
 
 ## Architecture
 
-Single-page React app with all logic in `src/App.jsx`. State management via React hooks (`useState`). Styling via CSS modules imported directly.
+React app with component-per-file structure. State lives in `App.jsx` and is passed down via props.
+
+### Components
+- `App.jsx` - owns `transactions` state, renders child components
+- `Summary.jsx` - calculates and displays income, expenses, balance (receives `transactions` prop)
+- `TransactionForm.jsx` - local form state, calls `onAddTransaction` callback with new transaction
+- `TransactionList.jsx` - local filter state, renders filtered transaction table (receives `transactions` prop)
 
 ### State Shape
 - `transactions`: Array of `{ id, description, amount, type, category, date }`
-- `description`, `amount`, `type`, `category`: Form input state
-- `filterType`, `filterCategory`: Filter dropdown state
+- `amount` is a number (not string)
 
 ### Categories
 `["food", "housing", "utilities", "transport", "entertainment", "salary", "other"]`
